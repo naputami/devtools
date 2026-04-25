@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Feature PRD"
+  short_description: "Write a concise feature PRD"
+  default_prompt: "Use $create-feature-prd to draft a concise, implementation-ready PRD for a single feature idea in this project."

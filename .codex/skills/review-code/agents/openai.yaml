@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Code"
+  short_description: "Review code changes like a senior engineer"
+  default_prompt: "Use $review-code to review a completed task or task group in this Developer Utility Hub project and return severity-ordered findings with concrete fixes."

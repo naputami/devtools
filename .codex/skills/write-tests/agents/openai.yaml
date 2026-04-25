@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Tests"
+  short_description: "Add focused tests for a scoped task"
+  default_prompt: "Use $write-tests to create or improve targeted tests for an already-implemented scoped task in this Developer Utility Hub project, prioritizing pure utility coverage and ending with missing-case analysis."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "To Tasks"
+  short_description: "Turn an approved PRD into phased tasks"
+  default_prompt: "Use $to-tasks to convert an approved feature PRD in this Developer Utility Hub project into a phased TASKS.md with small, testable, reviewable tasks."

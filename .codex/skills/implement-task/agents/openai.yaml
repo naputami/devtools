@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implement Task"
+  short_description: "Implement one small task cleanly"
+  default_prompt: "Use $implement-task to implement one small scoped TASKS.md item in this Developer Utility Hub project with focused code changes only."
