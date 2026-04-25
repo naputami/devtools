@@ -1,17 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --color-app-text: #6b6375;
-  --color-app-heading: #08060d;
-  --color-app-surface: #ffffff;
-  --color-app-border: #e5e4e7;
-  --color-app-code: #f4f3ec;
-  --color-app-accent: #aa3bff;
-  --color-app-accent-soft: rgba(170, 59, 255, 0.1);
-  --color-app-accent-border: rgba(170, 59, 255, 0.5);
-  --color-app-social: rgba(244, 243, 236, 0.5);
-  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, Consolas, monospace;
+  --color-app-surface: #020617;
+  --color-app-panel: #0b1220;
+  --color-app-control: #111827;
+  --color-app-surface-raised: #101827;
+  --color-app-code: #020617;
+  --color-app-text: #cbd5e1;
+  --color-app-text-muted: #94a3b8;
+  --color-app-text-soft: #cbd5e1;
+  --color-app-heading: #f8fafc;
+  --color-app-code-text: #e2e8f0;
+  --color-app-border: #334155;
+  --color-app-border-subtle: #1e293b;
+  --color-app-border-strong: #64748b;
+  --color-app-accent: #22c55e;
+  --color-app-accent-hover: #2dd66b;
+  --color-app-accent-soft: #86efac;
+  --color-app-accent-contrast: #04111d;
+  --color-app-success-panel: #052e1a;
+  --color-app-warning: #f59e0b;
+  --color-app-warning-soft: #fcd34d;
+  --color-app-warning-panel: #2a1a05;
+  --color-app-warning-panel-strong: #3a2508;
+  --color-app-error: #ef4444;
+  --color-app-error-soft: #fecaca;
+  --color-app-error-panel: #2b0a0a;
+  --font-sans: "Plus Jakarta Sans", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
 
 @layer base {
@@ -22,12 +38,12 @@
     --border: var(--color-app-border);
     --code-bg: var(--color-app-code);
     --accent: var(--color-app-accent);
-    --accent-bg: var(--color-app-accent-soft);
-    --accent-border: var(--color-app-accent-border);
-    --social-bg: var(--color-app-social);
-    color-scheme: light dark;
+    --accent-bg: var(--color-app-success-panel);
+    --accent-border: var(--color-app-accent);
+    --social-bg: var(--color-app-control);
+    color-scheme: dark;
     font: 18px/145% var(--font-sans);
-    letter-spacing: 0.18px;
+    letter-spacing: 0;
     color: var(--color-app-text);
     background: var(--color-app-surface);
     font-synthesis: none;
@@ -39,24 +55,6 @@
   @media (max-width: 1024px) {
     :root {
       font-size: 16px;
-    }
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-app-text: #9ca3af;
-      --color-app-heading: #f3f4f6;
-      --color-app-surface: #16171d;
-      --color-app-border: #2e303a;
-      --color-app-code: #1f2028;
-      --color-app-accent: #c084fc;
-      --color-app-accent-soft: rgba(192, 132, 252, 0.15);
-      --color-app-accent-border: rgba(192, 132, 252, 0.5);
-      --color-app-social: rgba(47, 48, 58, 0.5);
-    }
-
-    #social .button-icon {
-      filter: invert(1) brightness(2);
     }
   }
 
