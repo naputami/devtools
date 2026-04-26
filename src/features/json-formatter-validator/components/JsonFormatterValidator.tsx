@@ -8,9 +8,14 @@ import {
   Panel,
   ToolNavItem,
 } from "../../../components/ui";
+import type {
+  JsonEmptyResult,
+  JsonInvalidResult,
+} from "../types/json";
 import { formatJson, validateJson } from "../utils/json";
 
 type FeedbackVariant = "success" | "warning" | "error" | "neutral";
+type ActionFeedbackResult = JsonEmptyResult | JsonInvalidResult;
 
 interface FeedbackState {
   message: string;
@@ -19,6 +24,11 @@ interface FeedbackState {
 
 const EXAMPLE_JSON =
   '{"user":{"name":"Ava Dev","roles":["admin","reviewer"]},"active":true,"lastSeen":null}';
+const FORMAT_SUCCESS_MESSAGE = "Valid JSON. Copy Output is available.";
+const COPY_EMPTY_MESSAGE = "Format valid JSON before copying output.";
+const COPY_SUCCESS_MESSAGE = "Formatted output copied to clipboard.";
+const COPY_FAILURE_MESSAGE =
+  "Unable to copy output. Select and copy the formatted JSON manually.";
 
 const toolItems = [
   "JSON formatter",
@@ -27,16 +37,11 @@ const toolItems = [
   "URL encode/decode",
 ];
 
-function getFeedbackVariant(status: "empty" | "invalid" | "valid"): FeedbackVariant {
-  if (status === "valid") {
-    return "success";
-  }
-
-  if (status === "invalid") {
-    return "error";
-  }
-
-  return "neutral";
+function getResultFeedback(result: ActionFeedbackResult): FeedbackState {
+  return {
+    message: result.message,
+    variant: result.status === "invalid" ? "error" : "neutral",
+  };
 }
 
 export function JsonFormatterValidator() {
@@ -58,32 +63,30 @@ export function JsonFormatterValidator() {
     if (result.status === "valid") {
       setFormattedOutput(result.formatted);
       setFeedback({
-        message: "Valid JSON. Copy Output is available.",
+        message: FORMAT_SUCCESS_MESSAGE,
         variant: "success",
       });
       return;
     }
 
     setFormattedOutput("");
-    setFeedback({
-      message: result.message,
-      variant: getFeedbackVariant(result.status),
-    });
+    setFeedback(getResultFeedback(result));
   }
 
   function handleValidate() {
     const result = validateJson(input);
 
-    setFeedback({
-      message: result.message,
-      variant: getFeedbackVariant(result.status),
-    });
+    setFeedback(
+      result.status === "valid"
+        ? { message: result.message, variant: "success" }
+        : getResultFeedback(result),
+    );
   }
 
   async function handleCopyOutput() {
     if (!hasFormattedOutput) {
       setFeedback({
-        message: "Format valid JSON before copying output.",
+        message: COPY_EMPTY_MESSAGE,
         variant: "neutral",
       });
       return;
@@ -92,12 +95,12 @@ export function JsonFormatterValidator() {
     try {
       await navigator.clipboard.writeText(formattedOutput);
       setFeedback({
-        message: "Formatted output copied to clipboard.",
+        message: COPY_SUCCESS_MESSAGE,
         variant: "success",
       });
     } catch {
       setFeedback({
-        message: "Unable to copy output. Select and copy the formatted JSON manually.",
+        message: COPY_FAILURE_MESSAGE,
         variant: "warning",
       });
     }
@@ -168,11 +171,7 @@ export function JsonFormatterValidator() {
                 <Button onClick={handleValidate} variant="secondary">
                   Validate
                 </Button>
-                <Button
-                  disabled={!hasFormattedOutput}
-                  onClick={handleCopyOutput}
-                  variant="ghost"
-                >
+                <Button onClick={handleCopyOutput} variant="ghost">
                   Copy Output
                 </Button>
                 <Button onClick={handleClear} variant="ghost">
