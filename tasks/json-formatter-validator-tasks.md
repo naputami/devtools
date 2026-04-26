@@ -21,8 +21,8 @@ Exit Criteria: Core JSON helpers are deterministic, side-effect free, and cover 
 Exit Criteria: The feature supports the full input -> action -> output or feedback flow on desktop and mobile without silent failure.
 
 ## Phase 3: Review And Refactor
-- [ ] Review the feature boundary to keep parsing and formatting logic in pure utilities and keep UI components focused on rendering and interaction.
-- [ ] Simplify naming, feedback state handling, and component structure so the feature stays small and avoids premature shared abstractions.
+- [x] Review the feature boundary to keep parsing and formatting logic in pure utilities and keep UI components focused on rendering and interaction.
+- [x] Simplify naming, feedback state handling, and component structure so the feature stays small and avoids premature shared abstractions.
 Exit Criteria: Utility and UI concerns are cleanly separated, naming is consistent, and no unnecessary shared components or feature creep were introduced.
 
 ## Phase 4: Testing
