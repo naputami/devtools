@@ -13,11 +13,11 @@
 Exit Criteria: The feature is reachable in the app and always displays `This tool does not verify signatures`.
 
 ## Phase 2: Utility Logic
-- [ ] Define typed decode result and error shapes for successful output, empty input, malformed token, header error, and payload error.
-- [ ] Implement a pure helper that trims input and validates exactly three dot-separated JWT sections.
-- [ ] Implement pure base64url decoding for JWT header and payload sections.
-- [ ] Implement JSON parsing and stable pretty formatting for decoded header and payload.
-- [ ] Ensure failed decoding returns explicit errors and no stale decoded output.
+- [x] Define typed decode result and error shapes for successful output, empty input, malformed token, header error, and payload error.
+- [x] Implement a pure helper that trims input and validates exactly three dot-separated JWT sections.
+- [x] Implement pure base64url decoding for JWT header and payload sections.
+- [x] Implement JSON parsing and stable pretty formatting for decoded header and payload.
+- [x] Ensure failed decoding returns explicit errors and no stale decoded output.
 Exit Criteria: Utility functions deterministically decode valid compact JWTs and classify empty, malformed, header, and payload failures.
 
 ## Phase 3: UI And Interaction
