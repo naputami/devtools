@@ -58,7 +58,7 @@ export function JsonFormatterValidator() {
     if (result.status === "valid") {
       setFormattedOutput(result.formatted);
       setFeedback({
-        message: "Valid JSON: standard two-space formatting is ready.",
+        message: "Valid JSON. Copy Output is available.",
         variant: "success",
       });
       return;
@@ -110,30 +110,27 @@ export function JsonFormatterValidator() {
   }
 
   return (
-    <main className="min-h-screen bg-[var(--color-app-surface)] px-4 py-6 text-left text-[var(--color-app-text)] sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-(--color-app-surface) px-4 py-6 text-left text-(--color-app-text) sm:px-6 lg:px-8">
       <div className="mx-auto flex w-full max-w-[1264px] flex-col gap-5">
         <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <Badge variant="success">Dev Utility Hub</Badge>
-            <p className="text-base font-medium text-[var(--color-app-text-soft)]">
+            <p className="text-base font-medium text-(--color-app-text-soft)">
               Local formatter and validator workbench
             </p>
           </div>
-          <Badge variant="muted" className="border-[var(--color-app-accent)] bg-[var(--color-app-success-panel)] text-[var(--color-app-accent-soft)]">
-            Local only
-          </Badge>
         </header>
 
         <div className="grid gap-6 lg:grid-cols-[292px_minmax(0,1fr)]">
           <Panel className="flex flex-col gap-3" padding="lg">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-app-text-muted)]">
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-app-text-muted">
               Workspace
             </p>
             <div>
-              <h2 className="text-[22px] font-semibold leading-tight text-[var(--color-app-heading)]">
+              <h2 className="text-[22px] font-semibold leading-tight text-app-heading">
                 Developer tools
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--color-app-text-soft)]">
+              <p className="mt-2 text-sm leading-relaxed text-(--color-app-text-soft)">
                 Paste text, run a local transform, and copy the result without leaving
                 the browser.
               </p>
@@ -151,17 +148,17 @@ export function JsonFormatterValidator() {
             </nav>
           </Panel>
 
-          <Panel className="flex flex-col gap-4 border-[var(--color-app-accent)]" padding="lg">
+          <Panel className="flex flex-col gap-4 border-app-accent" padding="lg">
             <div className="flex flex-col gap-4">
               <div className="min-w-0">
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-app-text-muted)]">
+                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-app-text-muted">
                   JSON formatter + validator
                 </p>
-                <h1 className="mt-2 text-3xl font-bold leading-tight text-[var(--color-app-heading)]">
+                <h1 className="mt-2 text-3xl font-bold leading-tight text-app-heading">
                   Format, validate, and copy JSON safely
                 </h1>
-                <div className="mt-2 flex items-center gap-2 font-mono text-xs font-semibold text-[var(--color-app-accent-soft)]">
-                  <span className="h-2 w-2 rounded-full bg-[var(--color-app-accent)]" />
+                <div className="mt-2 flex items-center gap-2 font-mono text-xs font-semibold text-app-accent-soft">
+                  <span className="h-2 w-2 rounded-full bg-app-accent" />
                   Runs locally in this browser
                 </div>
               </div>
@@ -184,10 +181,6 @@ export function JsonFormatterValidator() {
               </div>
             </div>
 
-            <FeedbackAlert variant="success">
-              Local only. JSON stays in this browser.
-            </FeedbackAlert>
-
             <div className="grid gap-4 xl:grid-cols-2">
               <CodePanel
                 label="JSON input"
@@ -195,7 +188,7 @@ export function JsonFormatterValidator() {
               >
                 <textarea
                   aria-label="JSON input"
-                  className="min-h-72 w-full resize-y border-0 bg-transparent font-mono text-sm leading-relaxed text-[var(--color-app-code-text)] outline-none placeholder:text-[var(--color-app-text-muted)]"
+                  className="min-h-72 w-full resize-y border-0 bg-transparent font-mono text-sm leading-relaxed text-app-code-text outline-none placeholder:text-app-text-muted"
                   onChange={(event) => handleInputChange(event.target.value)}
                   placeholder="Paste JSON here"
                   spellCheck={false}
@@ -206,7 +199,7 @@ export function JsonFormatterValidator() {
               <CodePanel
                 actions={
                   hasFormattedOutput ? (
-                    <span className="font-mono text-xs font-semibold text-[var(--color-app-accent-soft)]">
+                    <span className="font-mono text-xs font-semibold text-app-accent-soft">
                       valid JSON
                     </span>
                   ) : null
@@ -214,25 +207,17 @@ export function JsonFormatterValidator() {
                 label="Formatted output"
                 meta={hasFormattedOutput ? undefined : "format output appears here"}
               >
-                <pre className="min-h-72 whitespace-pre-wrap break-words font-mono text-sm leading-relaxed">
+                <pre className="min-h-72 whitespace-pre-wrap wrap-break-word font-mono text-sm leading-relaxed">
                   {hasFormattedOutput ? formattedOutput : "No formatted output yet."}
                 </pre>
               </CodePanel>
             </div>
 
-            <div className="grid gap-3">
-              <FeedbackAlert variant="warning">
-                Invalid JSON: comments, trailing commas, single quotes, and unquoted keys
-                are rejected.
-              </FeedbackAlert>
-              {feedback ? (
+            {feedback ? (
+              <div className="grid gap-3">
                 <FeedbackAlert variant={feedback.variant}>{feedback.message}</FeedbackAlert>
-              ) : (
-                <FeedbackAlert variant="neutral">
-                  Empty input: paste or type JSON before formatting or validating.
-                </FeedbackAlert>
-              )}
-            </div>
+              </div>
+            ) : null}
           </Panel>
         </div>
       </div>
