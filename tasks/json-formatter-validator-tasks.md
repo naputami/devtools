@@ -26,7 +26,7 @@ Exit Criteria: The feature supports the full input -> action -> output or feedba
 Exit Criteria: Utility and UI concerns are cleanly separated, naming is consistent, and no unnecessary shared components or feature creep were introduced.
 
 ## Phase 4: Testing
-- [ ] Add unit tests for the JSON utilities covering valid objects, arrays, primitive root values, malformed JSON, and whitespace-only input.
-- [ ] Add tests for normalized formatting behavior so already formatted input and minified input both produce the tool's standard indentation.
-- [ ] Add targeted feature tests for action-driven states, including validate success, validate failure, copy without output, and clear reset behavior.
+- [x] Add unit tests for the JSON utilities covering valid objects, arrays, primitive root values, malformed JSON, and whitespace-only input.
+- [x] Add tests for normalized formatting behavior so already formatted input and minified input both produce the tool's standard indentation.
+- [x] Add targeted feature tests for action-driven states, including validate success, validate failure, copy without output, and clear reset behavior.
 Exit Criteria: Tests cover valid, invalid, empty, and edge-case behavior for the core logic and the main user actions.

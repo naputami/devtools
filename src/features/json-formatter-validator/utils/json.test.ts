@@ -36,6 +36,18 @@ describe("parseJsonInput", () => {
     });
   });
 
+  it("accepts valid object and array root values", () => {
+    expect(parseJsonInput('{"name":"Ada"}')).toEqual({
+      status: "valid",
+      value: { name: "Ada" },
+    });
+
+    expect(parseJsonInput('[{"id":1},false]')).toEqual({
+      status: "valid",
+      value: [{ id: 1 }, false],
+    });
+  });
+
   it("returns an invalid result for malformed JSON", () => {
     const result = parseJsonInput('{"name": }');
 
@@ -67,6 +79,13 @@ describe("formatJson", () => {
         name: "Ada",
       },
       formatted: '{\n  "name": "Ada"\n}',
+    });
+  });
+
+  it("returns empty guidance for whitespace-only input", () => {
+    expect(formatJson("\n\t  ")).toEqual({
+      status: "empty",
+      message: EMPTY_JSON_INPUT_MESSAGE,
     });
   });
 
