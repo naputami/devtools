@@ -8,27 +8,17 @@ import {
   Panel,
   ToolNavItem,
 } from "../../../components/ui";
-import type {
-  JsonEmptyResult,
-  JsonInvalidResult,
-} from "../types/json";
-import { formatJson, validateJson } from "../utils/json";
-
-type FeedbackVariant = "success" | "warning" | "error" | "neutral";
-type ActionFeedbackResult = JsonEmptyResult | JsonInvalidResult;
-
-interface FeedbackState {
-  message: string;
-  variant: FeedbackVariant;
-}
-
-const EXAMPLE_JSON =
-  '{"user":{"name":"Ava Dev","roles":["admin","reviewer"]},"active":true,"lastSeen":null}';
-const FORMAT_SUCCESS_MESSAGE = "Valid JSON. Copy Output is available.";
-const COPY_EMPTY_MESSAGE = "Format valid JSON before copying output.";
-const COPY_SUCCESS_MESSAGE = "Formatted output copied to clipboard.";
-const COPY_FAILURE_MESSAGE =
-  "Unable to copy output. Select and copy the formatted JSON manually.";
+import {
+  clearJsonToolState,
+  createInitialJsonToolState,
+  formatJsonToolInput,
+  hasFormattedOutput,
+  showCopyFailureFeedback,
+  showCopySuccessFeedback,
+  showCopyWithoutOutputFeedback,
+  updateJsonToolInput,
+  validateJsonToolInput,
+} from "../utils/jsonToolState";
 
 const toolItems = [
   "JSON formatter",
@@ -37,79 +27,41 @@ const toolItems = [
   "URL encode/decode",
 ];
 
-function getResultFeedback(result: ActionFeedbackResult): FeedbackState {
-  return {
-    message: result.message,
-    variant: result.status === "invalid" ? "error" : "neutral",
-  };
-}
-
 export function JsonFormatterValidator() {
-  const [input, setInput] = useState(EXAMPLE_JSON);
-  const [formattedOutput, setFormattedOutput] = useState("");
-  const [feedback, setFeedback] = useState<FeedbackState | null>(null);
+  const [toolState, setToolState] = useState(() => createInitialJsonToolState());
 
-  const hasFormattedOutput = formattedOutput.length > 0;
+  const outputIsReady = hasFormattedOutput(toolState);
 
   function handleInputChange(value: string) {
-    setInput(value);
-    setFormattedOutput("");
-    setFeedback(null);
+    setToolState((currentState) => updateJsonToolInput(currentState, value));
   }
 
   function handleFormat() {
-    const result = formatJson(input);
-
-    if (result.status === "valid") {
-      setFormattedOutput(result.formatted);
-      setFeedback({
-        message: FORMAT_SUCCESS_MESSAGE,
-        variant: "success",
-      });
-      return;
-    }
-
-    setFormattedOutput("");
-    setFeedback(getResultFeedback(result));
+    setToolState((currentState) => formatJsonToolInput(currentState));
   }
 
   function handleValidate() {
-    const result = validateJson(input);
-
-    setFeedback(
-      result.status === "valid"
-        ? { message: result.message, variant: "success" }
-        : getResultFeedback(result),
-    );
+    setToolState((currentState) => validateJsonToolInput(currentState));
   }
 
   async function handleCopyOutput() {
-    if (!hasFormattedOutput) {
-      setFeedback({
-        message: COPY_EMPTY_MESSAGE,
-        variant: "neutral",
-      });
+    if (!outputIsReady) {
+      setToolState((currentState) =>
+        showCopyWithoutOutputFeedback(currentState),
+      );
       return;
     }
 
     try {
-      await navigator.clipboard.writeText(formattedOutput);
-      setFeedback({
-        message: COPY_SUCCESS_MESSAGE,
-        variant: "success",
-      });
+      await navigator.clipboard.writeText(toolState.formattedOutput);
+      setToolState((currentState) => showCopySuccessFeedback(currentState));
     } catch {
-      setFeedback({
-        message: COPY_FAILURE_MESSAGE,
-        variant: "warning",
-      });
+      setToolState((currentState) => showCopyFailureFeedback(currentState));
     }
   }
 
   function handleClear() {
-    setInput("");
-    setFormattedOutput("");
-    setFeedback(null);
+    setToolState(clearJsonToolState());
   }
 
   return (
@@ -191,30 +143,34 @@ export function JsonFormatterValidator() {
                   onChange={(event) => handleInputChange(event.target.value)}
                   placeholder="Paste JSON here"
                   spellCheck={false}
-                  value={input}
+                  value={toolState.input}
                 />
               </CodePanel>
 
               <CodePanel
                 actions={
-                  hasFormattedOutput ? (
+                  outputIsReady ? (
                     <span className="font-mono text-xs font-semibold text-app-accent-soft">
                       valid JSON
                     </span>
                   ) : null
                 }
                 label="Formatted output"
-                meta={hasFormattedOutput ? undefined : "format output appears here"}
+                meta={outputIsReady ? undefined : "format output appears here"}
               >
                 <pre className="min-h-72 whitespace-pre-wrap wrap-break-word font-mono text-sm leading-relaxed">
-                  {hasFormattedOutput ? formattedOutput : "No formatted output yet."}
+                  {outputIsReady
+                    ? toolState.formattedOutput
+                    : "No formatted output yet."}
                 </pre>
               </CodePanel>
             </div>
 
-            {feedback ? (
+            {toolState.feedback ? (
               <div className="grid gap-3">
-                <FeedbackAlert variant={feedback.variant}>{feedback.message}</FeedbackAlert>
+                <FeedbackAlert variant={toolState.feedback.variant}>
+                  {toolState.feedback.message}
+                </FeedbackAlert>
               </div>
             ) : null}
           </Panel>
