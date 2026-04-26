@@ -44,6 +44,12 @@ Run linting:
 npm run lint
 ```
 
+Run tests:
+
+```sh
+npm run test
+```
+
 ## Project Structure
 
 ```text
