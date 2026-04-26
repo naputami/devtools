@@ -14,10 +14,10 @@
 Exit Criteria: Core JSON helpers are deterministic, side-effect free, and cover formatting and validation behavior for empty, valid, and invalid input.
 
 ## Phase 2: UI And Interaction
-- [ ] Add the JSON formatter feature module and render a tool screen with clear local-only messaging, input area, output area, and visible action controls.
-- [ ] Wire the `Format` action to show formatted output for valid input and clear feedback when input is empty or malformed.
-- [ ] Wire the `Validate` action to show a distinct success or error state without overwriting the user's input.
-- [ ] Wire the `Copy Output` and `Clear` actions so copy only works when formatted output exists and clear resets input, output, and feedback to the default state.
+- [x] Add the JSON formatter feature module and render a tool screen with clear local-only messaging, input area, output area, and visible action controls.
+- [x] Wire the `Format` action to show formatted output for valid input and clear feedback when input is empty or malformed.
+- [x] Wire the `Validate` action to show a distinct success or error state without overwriting the user's input.
+- [x] Wire the `Copy Output` and `Clear` actions so copy only works when formatted output exists and clear resets input, output, and feedback to the default state.
 Exit Criteria: The feature supports the full input -> action -> output or feedback flow on desktop and mobile without silent failure.
 
 ## Phase 3: Review And Refactor
