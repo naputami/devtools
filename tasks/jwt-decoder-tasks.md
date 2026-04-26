@@ -7,9 +7,9 @@
 - `prd/jwt-decoder-prd.md`
 
 ## Phase 1: Feature Scaffold
-- [ ] Create the `src/features/jwt-decoder/` module with `components/`, `utils/`, and `types/` folders.
-- [ ] Add the JWT Decoder entry point component with a simple empty state and persistent warning text.
-- [ ] Wire the JWT Decoder into the existing app navigation or tool selection flow.
+- [x] Create the `src/features/jwt-decoder/` module with `components/`, `utils/`, and `types/` folders.
+- [x] Add the JWT Decoder entry point component with a simple empty state and persistent warning text.
+- [x] Wire the JWT Decoder into the existing app navigation or tool selection flow.
 Exit Criteria: The feature is reachable in the app and always displays `This tool does not verify signatures`.
 
 ## Phase 2: Utility Logic
