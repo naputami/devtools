@@ -1,14 +1,13 @@
 import { useState } from "react";
 
 import { Button, CodePanel, FeedbackAlert, Panel } from "../../../components/ui";
+import type { Base64TransformMode } from "../types/base64";
 import {
   clearBase64ToolState,
   createInitialBase64ToolState,
   hasBase64Output,
   runBase64Transform,
-  showCopyFailureFeedback,
-  showCopySuccessFeedback,
-  showCopyWithoutOutputFeedback,
+  setCopyFeedback,
   updateBase64ToolInput,
 } from "../utils/base64ToolState";
 
@@ -21,27 +20,23 @@ export function Base64EncoderDecoder() {
     setToolState((currentState) => updateBase64ToolInput(currentState, value));
   }
 
-  function handleEncode() {
-    setToolState((currentState) => runBase64Transform(currentState, "encode"));
-  }
-
-  function handleDecode() {
-    setToolState((currentState) => runBase64Transform(currentState, "decode"));
+  function handleTransform(mode: Base64TransformMode) {
+    setToolState((currentState) => runBase64Transform(currentState, mode));
   }
 
   async function handleCopyOutput() {
     if (!outputIsReady) {
-      setToolState((currentState) =>
-        showCopyWithoutOutputFeedback(currentState),
-      );
+      setToolState((currentState) => setCopyFeedback(currentState, "empty-output"));
       return;
     }
 
+    const outputToCopy = toolState.operation.output;
+
     try {
-      await navigator.clipboard.writeText(toolState.operation.output);
-      setToolState((currentState) => showCopySuccessFeedback(currentState));
+      await navigator.clipboard.writeText(outputToCopy);
+      setToolState((currentState) => setCopyFeedback(currentState, "success"));
     } catch {
-      setToolState((currentState) => showCopyFailureFeedback(currentState));
+      setToolState((currentState) => setCopyFeedback(currentState, "failure"));
     }
   }
 
@@ -66,8 +61,8 @@ export function Base64EncoderDecoder() {
         </div>
 
         <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-end">
-          <Button onClick={handleEncode}>Encode</Button>
-          <Button onClick={handleDecode} variant="secondary">
+          <Button onClick={() => handleTransform("encode")}>Encode</Button>
+          <Button onClick={() => handleTransform("decode")} variant="secondary">
             Decode
           </Button>
           <Button onClick={handleCopyOutput} variant="ghost">

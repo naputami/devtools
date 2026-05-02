@@ -17,7 +17,11 @@ export const COPY_OUTPUT_SUCCESS_MESSAGE = "Output copied to clipboard.";
 export const COPY_OUTPUT_FAILURE_MESSAGE =
   "Unable to copy output. Select and copy it manually.";
 
-function mapTransformFeedback(result: Base64TransformResult): Base64FeedbackMessage {
+type CopyFeedbackKind = "empty-output" | "success" | "failure";
+
+function createTransformFeedback(
+  result: Base64TransformResult,
+): Base64FeedbackMessage {
   if (result.status === "success") {
     return {
       message:
@@ -38,6 +42,27 @@ function mapTransformFeedback(result: Base64TransformResult): Base64FeedbackMess
   };
 }
 
+function createCopyFeedback(kind: CopyFeedbackKind): Base64FeedbackMessage {
+  if (kind === "success") {
+    return {
+      message: COPY_OUTPUT_SUCCESS_MESSAGE,
+      variant: "success",
+    };
+  }
+
+  if (kind === "failure") {
+    return {
+      message: COPY_OUTPUT_FAILURE_MESSAGE,
+      variant: "warning",
+    };
+  }
+
+  return {
+    message: COPY_OUTPUT_EMPTY_MESSAGE,
+    variant: "neutral",
+  };
+}
+
 export function createInitialBase64OperationResult(
   mode: Base64TransformMode = "encode",
 ): Base64OperationResult {
@@ -54,7 +79,7 @@ export function createBase64OperationResult(
   return {
     mode: result.mode,
     output: result.output,
-    feedback: mapTransformFeedback(result),
+    feedback: createTransformFeedback(result),
   };
 }
 
@@ -108,27 +133,11 @@ function withFeedback(
   };
 }
 
-export function showCopyWithoutOutputFeedback(
+export function setCopyFeedback(
   state: Base64ToolState,
+  kind: CopyFeedbackKind,
 ): Base64ToolState {
-  return withFeedback(state, {
-    message: COPY_OUTPUT_EMPTY_MESSAGE,
-    variant: "neutral",
-  });
-}
-
-export function showCopySuccessFeedback(state: Base64ToolState): Base64ToolState {
-  return withFeedback(state, {
-    message: COPY_OUTPUT_SUCCESS_MESSAGE,
-    variant: "success",
-  });
-}
-
-export function showCopyFailureFeedback(state: Base64ToolState): Base64ToolState {
-  return withFeedback(state, {
-    message: COPY_OUTPUT_FAILURE_MESSAGE,
-    variant: "warning",
-  });
+  return withFeedback(state, createCopyFeedback(kind));
 }
 
 export function clearBase64ToolState(): Base64ToolState {

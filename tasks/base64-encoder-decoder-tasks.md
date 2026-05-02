@@ -29,9 +29,9 @@ Exit Criteria: Pure utilities cover encode/decode success and defined failure mo
 Exit Criteria: Users can complete input → encode/decode → copy/clear flow with clear, distinct success and error states.
 
 ## Phase 4: Review And Refactor
-- [ ] Review component boundaries and move any transformation/validation logic leaking into UI back into feature utilities.
-- [ ] Simplify naming and state transitions for feedback/output handling to keep behavior explicit and predictable.
-- [ ] Remove duplication in action handlers while preserving straightforward, readability-first flow.
+- [x] Review component boundaries and move any transformation/validation logic leaking into UI back into feature utilities.
+- [x] Simplify naming and state transitions for feedback/output handling to keep behavior explicit and predictable.
+- [x] Remove duplication in action handlers while preserving straightforward, readability-first flow.
 Exit Criteria: UI is thin, utility logic stays pure, and action/state flow is easy to reason about.
 
 ## Phase 5: Testing
