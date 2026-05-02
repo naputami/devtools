@@ -37,11 +37,11 @@ Exit Criteria: Users can enter a token, decode it, inspect header and payload se
 Exit Criteria: The feature stays frontend-only, simple, scoped to the PRD, and aligned with the feature-based architecture.
 
 ## Phase 5: Testing
-- [ ] Add unit tests for valid compact JWT decoding with formatted header and payload JSON.
-- [ ] Add unit tests for trimming leading and trailing whitespace before decoding.
-- [ ] Add unit tests for empty input and malformed section counts.
-- [ ] Add unit tests for empty, invalid base64url, and non-JSON header failures.
-- [ ] Add unit tests for empty, invalid base64url, and non-JSON payload failures.
-- [ ] Add unit tests confirming valid header and payload decode when the signature section is empty.
-- [ ] Add targeted UI behavior tests for Decode, Copy Header, Copy Payload, Clear, and persistent warning visibility if the existing test setup supports component tests.
+- [x] Add unit tests for valid compact JWT decoding with formatted header and payload JSON.
+- [x] Add unit tests for trimming leading and trailing whitespace before decoding.
+- [x] Add unit tests for empty input and malformed section counts.
+- [x] Add unit tests for empty, invalid base64url, and non-JSON header failures.
+- [x] Add unit tests for empty, invalid base64url, and non-JSON payload failures.
+- [x] Add unit tests confirming valid header and payload decode when the signature section is empty.
+- [x] Add targeted UI behavior tests for Decode, Copy Header, Copy Payload, Clear, and persistent warning visibility if the existing test setup supports component tests.
 Exit Criteria: Pure JWT utility behavior is covered for valid, invalid, empty, and edge-case inputs, with UI behavior covered where practical.
