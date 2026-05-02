@@ -1,6 +1,6 @@
 export type Base64TransformMode = "encode" | "decode";
 
-export type Base64FeedbackVariant = "success" | "error" | "neutral";
+export type Base64FeedbackVariant = "success" | "warning" | "error" | "neutral";
 
 export interface Base64FeedbackMessage {
   variant: Base64FeedbackVariant;
