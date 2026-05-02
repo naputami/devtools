@@ -7,9 +7,9 @@
 - prd/base64-encoder-decoder-prd.md
 
 ## Phase 1: Feature Scaffold
-- [ ] Create `src/features/base64-encoder-decoder/` module structure with `components`, `utils`, and `types` folders.
-- [ ] Add feature-level types for transformation mode, operation result state, and feedback message variants.
-- [ ] Add the feature entry component and route/page wiring so users can open the Base64 tool from the app.
+- [x] Create `src/features/base64-encoder-decoder/` module structure with `components`, `utils`, and `types` folders.
+- [x] Add feature-level types for transformation mode, operation result state, and feedback message variants.
+- [x] Add the feature entry component and route/page wiring so users can open the Base64 tool from the app.
 Exit Criteria: Feature module is reachable in the app and has clear type boundaries for utility and UI layers.
 
 ## Phase 2: Utility Logic

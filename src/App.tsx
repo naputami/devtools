@@ -1,15 +1,16 @@
 import { useState } from "react";
 
 import { ToolWorkspace } from "./components/ToolWorkspace";
+import { Base64EncoderDecoder } from "./features/base64-encoder-decoder/components/Base64EncoderDecoder";
 import { JsonFormatterValidator } from "./features/json-formatter-validator/components/JsonFormatterValidator";
 import { JwtDecoder } from "./features/jwt-decoder/components/JwtDecoder";
 
-type ToolId = "json-formatter" | "jwt-decoder";
+type ToolId = "json-formatter" | "jwt-decoder" | "base64";
 
 const toolItems = [
   { id: "json-formatter", label: "JSON formatter" },
   { id: "jwt-decoder", label: "JWT decoder" },
-  { id: "base64", label: "Base64 encode/decode", disabled: true },
+  { id: "base64", label: "Base64 encode/decode" },
   { id: "url", label: "URL encode/decode", disabled: true },
 ] as const;
 
@@ -20,13 +21,23 @@ function App() {
     <ToolWorkspace
       activeToolId={activeTool}
       onSelectTool={(toolId) => {
-        if (toolId === "json-formatter" || toolId === "jwt-decoder") {
+        if (
+          toolId === "json-formatter" ||
+          toolId === "jwt-decoder" ||
+          toolId === "base64"
+        ) {
           setActiveTool(toolId);
         }
       }}
       tools={toolItems}
     >
-      {activeTool === "jwt-decoder" ? <JwtDecoder /> : <JsonFormatterValidator />}
+      {activeTool === "jwt-decoder" ? (
+        <JwtDecoder />
+      ) : activeTool === "base64" ? (
+        <Base64EncoderDecoder />
+      ) : (
+        <JsonFormatterValidator />
+      )}
     </ToolWorkspace>
   );
 }
