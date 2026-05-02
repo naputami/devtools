@@ -30,10 +30,10 @@ Exit Criteria: Utility functions deterministically decode valid compact JWTs and
 Exit Criteria: Users can enter a token, decode it, inspect header and payload separately, copy available output, clear the tool, and see explicit feedback for invalid input.
 
 ## Phase 4: Review And Refactor
-- [ ] Review component state boundaries and keep transformation logic out of React components.
-- [ ] Simplify naming and error mapping so UI labels match utility error categories.
-- [ ] Check whether existing shared components can be reused without introducing new one-off abstractions.
-- [ ] Verify the implementation does not add persistence, network calls, signature verification, token generation, or advanced editor behavior.
+- [x] Review component state boundaries and keep transformation logic out of React components.
+- [x] Simplify naming and error mapping so UI labels match utility error categories.
+- [x] Check whether existing shared components can be reused without introducing new one-off abstractions.
+- [x] Verify the implementation does not add persistence, network calls, signature verification, token generation, or advanced editor behavior.
 Exit Criteria: The feature stays frontend-only, simple, scoped to the PRD, and aligned with the feature-based architecture.
 
 ## Phase 5: Testing
