@@ -13,10 +13,10 @@
 Exit Criteria: Feature module is reachable in the app and has clear type boundaries for utility and UI layers.
 
 ## Phase 2: Utility Logic
-- [ ] Implement a pure UTF-8 to standard Base64 encoder utility with deterministic output.
-- [ ] Implement a pure standard Base64 to UTF-8 decoder utility that trims outer whitespace and rejects internal whitespace/newlines.
-- [ ] Add explicit validation and error mapping for empty input, unsupported Base64URL characters (`-`, `_`), malformed Base64/padding, and non-UTF-8 decode results.
-- [ ] Ensure utility return shapes prevent stale-output behavior on failed decode/encode operations.
+- [x] Implement a pure UTF-8 to standard Base64 encoder utility with deterministic output.
+- [x] Implement a pure standard Base64 to UTF-8 decoder utility that trims outer whitespace and rejects internal whitespace/newlines.
+- [x] Add explicit validation and error mapping for empty input, unsupported Base64URL characters (`-`, `_`), malformed Base64/padding, and non-UTF-8 decode results.
+- [x] Ensure utility return shapes prevent stale-output behavior on failed decode/encode operations.
 Exit Criteria: Pure utilities cover encode/decode success and defined failure modes with explicit, typed results.
 
 ## Phase 3: UI And Interaction
