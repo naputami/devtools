@@ -12,10 +12,10 @@
 Exit Criteria: The feature has a dedicated module boundary and renders a minimal shell without implementing transformation behavior yet.
 
 ## Phase 2: Utility Logic
-- [ ] Define strict input/output types for transform results, including success output and explicit error state.
-- [ ] Implement a pure `encodeUrlComponent` utility using URI-component percent-encoding behavior without trimming input.
-- [ ] Implement a pure `decodeUrlComponent` utility using URI-component decoding behavior that preserves literal `+` and returns clear malformed-input errors.
-- [ ] Implement a pure input-validation helper that returns explicit guidance for empty or whitespace-only input before encode/decode.
+- [x] Define strict input/output types for transform results, including success output and explicit error state.
+- [x] Implement a pure `encodeUrlComponent` utility using URI-component percent-encoding behavior without trimming input.
+- [x] Implement a pure `decodeUrlComponent` utility using URI-component decoding behavior that preserves literal `+` and returns clear malformed-input errors.
+- [x] Implement a pure input-validation helper that returns explicit guidance for empty or whitespace-only input before encode/decode.
 Exit Criteria: Pure utilities deterministically return success or explicit errors for valid, invalid, and empty/whitespace input without React or DOM dependencies.
 
 ## Phase 3: UI And Interaction
