@@ -7,8 +7,8 @@
 - prd/url-encoder-decoder-prd.md
 
 ## Phase 1: Feature Scaffold
-- [ ] Create the `src/features/url-encoder-decoder/` module structure with `components`, `utils`, and `types` folders.
-- [ ] Add a feature entry component shell that exposes the tool title, local-only helper text, and placeholders for input, output, actions, and feedback.
+- [x] Create the `src/features/url-encoder-decoder/` module structure with `components`, `utils`, and `types` folders.
+- [x] Add a feature entry component shell that exposes the tool title, local-only helper text, and placeholders for input, output, actions, and feedback.
 Exit Criteria: The feature has a dedicated module boundary and renders a minimal shell without implementing transformation behavior yet.
 
 ## Phase 2: Utility Logic
