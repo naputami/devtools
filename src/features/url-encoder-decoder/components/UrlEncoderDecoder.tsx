@@ -1,6 +1,49 @@
-import { FeedbackAlert, Panel } from "../../../components/ui";
+import { useState } from "react";
+
+import { Button, CodePanel, FeedbackAlert, Panel } from "../../../components/ui";
+import type { UrlTransformMode } from "../types/url";
+import {
+  clearUrlToolState,
+  createInitialUrlToolState,
+  hasUrlOutput,
+  runUrlTransform,
+  setCopyFeedback,
+  updateUrlToolInput,
+} from "../utils/urlToolState";
 
 export function UrlEncoderDecoder() {
+  const [toolState, setToolState] = useState(() => createInitialUrlToolState());
+
+  const outputIsReady = hasUrlOutput(toolState);
+
+  function handleInputChange(value: string) {
+    setToolState((currentState) => updateUrlToolInput(currentState, value));
+  }
+
+  function handleTransform(mode: UrlTransformMode) {
+    setToolState((currentState) => runUrlTransform(currentState, mode));
+  }
+
+  async function handleCopyOutput() {
+    if (!outputIsReady) {
+      setToolState((currentState) => setCopyFeedback(currentState, "empty-output"));
+      return;
+    }
+
+    const outputToCopy = toolState.operation.output;
+
+    try {
+      await navigator.clipboard.writeText(outputToCopy);
+      setToolState((currentState) => setCopyFeedback(currentState, "success"));
+    } catch {
+      setToolState((currentState) => setCopyFeedback(currentState, "failure"));
+    }
+  }
+
+  function handleClear() {
+    setToolState(clearUrlToolState());
+  }
+
   return (
     <Panel className="flex flex-col gap-4 border-app-accent" padding="lg">
       <div className="flex flex-col gap-4">
@@ -16,6 +59,19 @@ export function UrlEncoderDecoder() {
             Runs locally in this browser
           </div>
         </div>
+
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-end">
+          <Button onClick={() => handleTransform("encode")}>Encode</Button>
+          <Button onClick={() => handleTransform("decode")} variant="secondary">
+            Decode
+          </Button>
+          <Button onClick={handleCopyOutput} variant="ghost">
+            Copy Output
+          </Button>
+          <Button onClick={handleClear} variant="ghost">
+            Clear
+          </Button>
+        </div>
       </div>
 
       <FeedbackAlert variant="neutral">
@@ -23,34 +79,39 @@ export function UrlEncoderDecoder() {
       </FeedbackAlert>
 
       <div className="grid gap-4 xl:grid-cols-2">
-        <section
-          aria-label="URL encoder decoder input placeholder"
-          className="min-h-72 rounded-xl border border-dashed border-app-border bg-app-surface-subtle p-4"
-        >
-          <p className="font-mono text-xs font-semibold uppercase tracking-wide text-app-text-muted">
-            Input placeholder
-          </p>
-          <p className="mt-2 text-sm text-app-text-soft">
-            Input field and URL transform actions will be added in the next phase.
-          </p>
-        </section>
+        <CodePanel label="URL component input" meta="raw text input">
+          <textarea
+            aria-label="URL encoder decoder input"
+            className="min-h-72 w-full resize-y border-0 bg-transparent font-mono text-sm leading-relaxed text-app-code-text outline-none placeholder:text-app-text-muted"
+            onChange={(event) => handleInputChange(event.target.value)}
+            placeholder="Enter plain text to encode or percent-encoded text to decode"
+            spellCheck={false}
+            value={toolState.input}
+          />
+        </CodePanel>
 
-        <section
-          aria-label="URL encoder decoder output placeholder"
-          className="min-h-72 rounded-xl border border-dashed border-app-border bg-app-surface-subtle p-4"
+        <CodePanel
+          actions={
+            outputIsReady ? (
+              <span className="font-mono text-xs font-semibold text-app-accent-soft">
+                {toolState.operation.mode}
+              </span>
+            ) : null
+          }
+          label="Output"
+          meta={outputIsReady ? undefined : "output appears here"}
         >
-          <p className="font-mono text-xs font-semibold uppercase tracking-wide text-app-text-muted">
-            Output placeholder
-          </p>
-          <p className="mt-2 text-sm text-app-text-soft">
-            Encoded/decoded output and feedback will appear here.
-          </p>
-        </section>
+          <pre className="min-h-72 whitespace-pre-wrap wrap-break-word font-mono text-sm leading-relaxed">
+            {outputIsReady ? toolState.operation.output : "No output yet."}
+          </pre>
+        </CodePanel>
       </div>
 
-      <FeedbackAlert variant="neutral">
-        Transform, copy, and clear actions are scaffolded and will be wired next.
-      </FeedbackAlert>
+      {toolState.operation.feedback ? (
+        <FeedbackAlert variant={toolState.operation.feedback.variant}>
+          {toolState.operation.feedback.message}
+        </FeedbackAlert>
+      ) : null}
     </Panel>
   );
 }
