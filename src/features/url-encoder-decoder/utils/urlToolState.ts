@@ -78,6 +78,16 @@ export function createInitialUrlOperationResult(
   };
 }
 
+export function createUrlOperationResult(
+  result: UrlTransformResult,
+): UrlOperationResult {
+  return {
+    mode: result.mode,
+    output: result.output,
+    feedback: createTransformFeedback(result),
+  };
+}
+
 export function createInitialUrlToolState(input = ""): UrlToolState {
   return {
     input,
@@ -104,11 +114,7 @@ export function runUrlTransform(
 
   return {
     ...state,
-    operation: {
-      mode: result.mode,
-      output: result.output,
-      feedback: createTransformFeedback(result),
-    },
+    operation: createUrlOperationResult(result),
   };
 }
 
@@ -116,17 +122,24 @@ export function hasUrlOutput(state: UrlToolState): boolean {
   return state.operation.output.length > 0;
 }
 
-export function setCopyFeedback(
+function withFeedback(
   state: UrlToolState,
-  kind: CopyFeedbackKind,
+  feedback: UrlFeedbackMessage,
 ): UrlToolState {
   return {
     ...state,
     operation: {
       ...state.operation,
-      feedback: createCopyFeedback(kind),
+      feedback,
     },
   };
+}
+
+export function setCopyFeedback(
+  state: UrlToolState,
+  kind: CopyFeedbackKind,
+): UrlToolState {
+  return withFeedback(state, createCopyFeedback(kind));
 }
 
 export function clearUrlToolState(): UrlToolState {
