@@ -38,6 +38,9 @@ export type HtmlPdfWarningCategory =
 export interface HtmlPdfWarning {
   category: HtmlPdfWarningCategory;
   message: string;
+  tagName?: string;
+  attributeName?: string;
+  value?: string;
 }
 
 export interface HtmlPdfToolState {
@@ -45,5 +48,46 @@ export interface HtmlPdfToolState {
   exportOptions: HtmlPdfExportOptions;
   feedback: HtmlPdfFeedbackState | null;
   preview: HtmlPdfPreviewState;
+  warnings: HtmlPdfWarning[];
+}
+
+export interface HtmlPdfSanitizationResult {
+  sanitizedHtml: string;
+  warnings: HtmlPdfWarning[];
+}
+
+export type HtmlPdfExternalResourceType =
+  | "image"
+  | "stylesheet"
+  | "script"
+  | "iframe"
+  | "object"
+  | "embed"
+  | "media"
+  | "unknown";
+
+export interface HtmlPdfExternalResourceWarning extends HtmlPdfWarning {
+  category: "external-resource-blocked";
+  resourceType: HtmlPdfExternalResourceType;
+}
+
+export interface HtmlPdfMappedExportOptions {
+  pageSize: HtmlPdfPageSize;
+  orientation: HtmlPdfOrientation;
+  marginPreset: HtmlPdfMarginPreset;
+  marginMm: number;
+  cssPageSize: "A4" | "Letter";
+  cssMargin: string;
+}
+
+export type HtmlPdfInputCondition = "empty" | "ready";
+
+export interface HtmlPdfInputAnalysis {
+  condition: HtmlPdfInputCondition;
+  trimmedLength: number;
+  isEmpty: boolean;
+  isLikelyMalformed: boolean;
+  isLargeInput: boolean;
+  recommendedPreviewMode: HtmlPdfPreviewMode;
   warnings: HtmlPdfWarning[];
 }
