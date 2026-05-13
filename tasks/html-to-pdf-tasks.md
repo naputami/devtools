@@ -7,8 +7,8 @@
 - prd/html-to-pdf-prd.md
 
 ## Phase 1: Feature Scaffold
-- [ ] Create `src/features/htmlPdfExport/` module structure (`components`, `utils`, `types`) and add a route/page entry that renders the new tool shell.
-- [ ] Define feature types for export options, feedback states, preview state mode (live/manual), and warning categories used by UI and utilities.
+- [x] Create `src/features/htmlPdfExport/` module structure (`components`, `utils`, `types`) and add a route/page entry that renders the new tool shell.
+- [x] Define feature types for export options, feedback states, preview state mode (live/manual), and warning categories used by UI and utilities.
 Exit Criteria: The feature is reachable in the app and has typed boundaries for core flow state.
 
 ## Phase 2: Utility Logic
