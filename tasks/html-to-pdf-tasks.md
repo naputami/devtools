@@ -19,11 +19,11 @@ Exit Criteria: The feature is reachable in the app and has typed boundaries for 
 Exit Criteria: Utility outputs are deterministic, typed, and cover safe defaults plus warning/error signals for downstream UI.
 
 ## Phase 3: UI And Interaction
-- [ ] Build the two-panel tool layout with HTML input and sanitized preview output, including trust cues (local processing, sanitization, external blocking).
-- [ ] Wire debounced preview updates for normal input and add manual preview refresh mode when large-input threshold is exceeded.
-- [ ] Add export option controls (page size, orientation, margins) and ensure current selections are reflected in feature state.
-- [ ] Implement export action from the currently displayed sanitized preview with explicit in-progress state, disabled-state guards, and downloadable PDF result.
-- [ ] Add warning and error surfaces for blocked resources, normalization guidance, export failure recovery hints, and a clear/reset action for input and transient feedback.
+- [x] Build the two-panel tool layout with HTML input and sanitized preview output, including trust cues (local processing, sanitization, external blocking).
+- [x] Wire debounced preview updates for normal input and add manual preview refresh mode when large-input threshold is exceeded.
+- [x] Add export option controls (page size, orientation, margins) and ensure current selections are reflected in feature state.
+- [x] Implement export action from the currently displayed sanitized preview with explicit in-progress state, disabled-state guards, and downloadable PDF result.
+- [x] Add warning and error surfaces for blocked resources, normalization guidance, export failure recovery hints, and a clear/reset action for input and transient feedback.
 Exit Criteria: Users can complete enter -> preview -> configure -> export flow with clear warning/error/progress feedback on desktop and mobile.
 
 ## Phase 4: Review And Refactor

@@ -22,9 +22,12 @@ function createWarning(warning: HtmlPdfWarning): HtmlPdfWarning {
 }
 
 function isUnsafeUrlValue(value: string): boolean {
-  const normalizedValue = value
-    .trim()
-    .replace(/[\u0000-\u001F\u007F\s]+/g, "")
+  const normalizedValue = Array.from(value.trim())
+    .filter((character) => {
+      const characterCode = character.charCodeAt(0);
+      return characterCode > 31 && characterCode !== 127 && !/\s/.test(character);
+    })
+    .join("")
     .toLowerCase();
 
   return (
